@@ -6,21 +6,25 @@ This repository only hosts the Windows downloads. Each version is on the [Releas
 
 ## Download
 
-**[Download the latest InboxPilot for Windows (x64 ZIP)](https://github.com/udityamerit/inboxpilot-releases/releases/latest)**: open the newest release and choose `InboxPilot-<version>-windows-x64.zip`.
+**[Download the latest InboxPilot for Windows](https://github.com/udityamerit/inboxpilot-releases/releases/latest)**: open the newest release and choose `InboxPilot-<version>-windows-x64-setup.exe`.
 
-Requirements: Windows 10 or 11 (64-bit), about 300 MB of disk space, and either [Ollama](https://ollama.com) with a local text model or a free cloud model key (OpenRouter or Groq), entered in the app.
+Requirements: Windows 10 or 11 (64-bit), about 300 MB of disk space, and either [Ollama](https://ollama.com) with a local text model or a free cloud model key (OpenRouter, Groq or Google Gemini), entered in the app.
 
 ## Install
 
-1. Download the ZIP and extract **all** of it to a permanent folder, such as `Documents\InboxPilot`. Do not run it from inside the ZIP.
-2. Double-click **Start InboxPilot.cmd**. Node.js is bundled; nothing else needs installing. Keep the launcher window open while you use the app.
-3. Your browser opens `http://127.0.0.1:3210`. Follow **Model & setup**, **Profile & resumes** and **Accounts & schedules**.
+1. Download the setup file and open it.
+2. Choose **Install**. InboxPilot installs for your Windows account only, without administrator rights, into `%LOCALAPPDATA%\Programs\InboxPilot`, and adds a Start menu shortcut and, if you keep the box ticked, a desktop shortcut. Node.js is bundled; nothing else needs installing.
+3. InboxPilot opens `http://127.0.0.1:3210` in your browser. Keep its window running while you use the app. Follow **Model & setup**, **Profile & resumes** and **Accounts & schedules**.
 
-Windows may show "Windows protected your PC" because the app is not code-signed. Choose **More info → Run anyway** only if you downloaded the ZIP from this page. You can compare the file with the `.sha256` checksum published with each release:
+Windows may show "Windows protected your PC" because the app is not code-signed. Choose **More info**, then **Run anyway**, only if you downloaded the file from this page. You can compare it with the `.sha256` checksum published with each release:
 
 ```powershell
-Get-FileHash .\InboxPilot-0.2.2-windows-x64.zip -Algorithm SHA256
+Get-FileHash .\InboxPilot-0.2.3-windows-x64-setup.exe -Algorithm SHA256
 ```
+
+To remove InboxPilot, open **Settings > Apps > Installed apps > InboxPilot > Uninstall**. Your profile, resumes, drafts and settings are kept unless you tick **Also delete my InboxPilot data**.
+
+Prefer no installer? Each release also has a portable `InboxPilot-<version>-windows-x64.zip`. Extract **all** of it to a permanent folder, such as `Documents\InboxPilot`, and double-click **Start InboxPilot.cmd**.
 
 ## Connecting Gmail
 
@@ -35,8 +39,10 @@ InboxPilot connects with Google's desktop sign-in. During this preview, each per
 
 ## Updates
 
-InboxPilot checks this page shortly after it starts and twice a day. When a new version is out, a **Download update** banner appears in the app. Download the new ZIP, close the launcher window, extract the ZIP to a new folder and start **Start InboxPilot.cmd** there. Your profile, resumes and accounts are kept. If **Start with Windows** is on, turn it off in the old version first and on again in the new one.
+InboxPilot checks this page shortly after it starts and twice a day. When a new version is out, a **Download update** banner appears in the app. Download the new setup file and open it: it closes InboxPilot, replaces the installed version and keeps your profile, resumes, accounts and **Start with Windows** setting.
+
+Coming from a portable ZIP copy (such as 0.2.2)? Download the new setup file and open it; it closes the running ZIP copy too, and your data is kept. Afterwards, start InboxPilot from the Start menu and delete the old ZIP folder. If **Start with Windows** was on, the installer moves it to the installed copy.
 
 ## Licenses
 
-Each ZIP bundles the Node.js runtime and its license (`runtime/LICENSE.txt`) plus the third-party document parsers in `node_modules`, each with its own license. Ollama and model weights are not included.
+The installer and each ZIP bundle the Node.js runtime and its license (`runtime/LICENSE.txt`) plus the third-party document parsers in `node_modules`, each with its own license. Ollama and model weights are not included.

@@ -6,29 +6,31 @@ This repository only hosts the Windows downloads. Each version is on the [Releas
 
 ## Download
 
-**[Download the latest InboxPilot for Windows](https://github.com/udityamerit/inboxpilot-releases/releases/latest)**: open the newest release and choose `InboxPilot-<version>-windows-x64-setup.exe`.
+**[Download the latest InboxPilot for Windows](https://udityamerit.github.io/inboxpilot/)** from the download page, or open the [newest release](https://github.com/udityamerit/inboxpilot-releases/releases/latest) and choose `InboxPilot-<version>-windows-x64-setup.exe`.
 
-Requirements: Windows 10 or 11 (64-bit), about 300 MB of disk space, and either [Ollama](https://ollama.com) with a local text model or a free cloud model key (OpenRouter, Groq or Google Gemini), entered in the app.
+Requirements: Windows 10 or 11 (64-bit) with the Microsoft Edge WebView2 Runtime (included in Windows 11 and in up-to-date Windows 10), about 300 MB of disk space, and either [Ollama](https://ollama.com) with a local text model or a free cloud model key (OpenRouter, Groq or Google Gemini), entered in the app.
 
 ## Install
 
 1. Download the setup file and open it.
 2. Choose **Install**. InboxPilot installs for your Windows account only, without administrator rights, into `%LOCALAPPDATA%\Programs\InboxPilot`, and adds a Start menu shortcut and, if you keep the box ticked, a desktop shortcut. Node.js is bundled; nothing else needs installing.
-3. InboxPilot opens `http://127.0.0.1:3210` in your browser. Keep its window running while you use the app. Follow **Model & setup**, **Profile & resumes** and **Accounts & schedules**.
+3. InboxPilot opens in its own window, like any other desktop app. Follow **Model & setup**, **Profile & resumes** and **Accounts & schedules**. Opening InboxPilot again brings its window to the front.
+
+Scheduled scans run while InboxPilot is open. With **Start with Windows** on, it starts with Windows as an icon in the notification area: closing the window then keeps it running there, and **Quit InboxPilot** in that icon's menu stops it.
 
 Windows may show "Windows protected your PC" because the app is not code-signed. Choose **More info**, then **Run anyway**, only if you downloaded the file from this page. You can compare it with the `.sha256` checksum published with each release:
 
 ```powershell
-Get-FileHash .\InboxPilot-0.2.4-windows-x64-setup.exe -Algorithm SHA256
+Get-FileHash .\InboxPilot-0.3.0-windows-x64-setup.exe -Algorithm SHA256
 ```
 
 To remove InboxPilot, open **Settings > Apps > Installed apps > InboxPilot > Uninstall**. Your profile, resumes, drafts and settings are kept unless you tick **Also delete my InboxPilot data**.
 
-Prefer no installer? Each release also has a portable `InboxPilot-<version>-windows-x64.zip`. Extract **all** of it to a permanent folder, such as `Documents\InboxPilot`, and double-click **Start InboxPilot.cmd**.
+Prefer no installer? Each release also has a portable `InboxPilot-<version>-windows-x64.zip`. Extract **all** of it to a permanent folder, such as `Documents\InboxPilot`, and double-click **InboxPilot.exe**.
 
 ## Connecting Gmail
 
-InboxPilot connects with Google's desktop sign-in. During this preview, each person uses their own Google Cloud OAuth client (Gmail API enabled, your account added as a test user). The app's **Google app setup** panel and the bundled README walk through it. Your client secret and tokens stay encrypted on your computer.
+InboxPilot connects with Google's desktop sign-in. During this preview, each person uses their own Google Cloud OAuth client (Gmail API enabled, your account added as a test user). The app's **Google app setup** panel and the bundled README walk through it. Google's sign-in opens in your browser; when it finishes, the browser offers to open InboxPilot again, and the new account appears in the app. Your client secret and tokens stay encrypted on your computer.
 
 ## Privacy
 
@@ -45,4 +47,4 @@ Coming from a portable ZIP copy (such as 0.2.2)? Download the new setup file and
 
 ## Licenses
 
-The installer and each ZIP bundle the Node.js runtime and its license (`runtime/LICENSE.txt`) plus the third-party document parsers in `node_modules`, each with its own license. Ollama and model weights are not included.
+The installer and each ZIP bundle the Node.js runtime and its license (`runtime/LICENSE.txt`), the Microsoft WebView2 SDK files the app window uses and their license (`runtime/webview2/LICENSE.txt`), plus the third-party document parsers in `node_modules`, each with its own license. `THIRD-PARTY-NOTICES.txt` lists them. Ollama, the WebView2 Runtime and model weights are not included.

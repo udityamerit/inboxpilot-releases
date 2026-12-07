@@ -21,7 +21,7 @@ Scheduled scans run while InboxPilot is open. With **Start with Windows** on, it
 Windows may show "Windows protected your PC" because the app is not code-signed. Choose **More info**, then **Run anyway**, only if you downloaded the file from this page. You can compare it with the `.sha256` checksum published with each release:
 
 ```powershell
-Get-FileHash .\InboxPilot-0.3.0-windows-x64-setup.exe -Algorithm SHA256
+Get-FileHash .\InboxPilot-0.3.1-windows-x64-setup.exe -Algorithm SHA256
 ```
 
 To remove InboxPilot, open **Settings > Apps > Installed apps > InboxPilot > Uninstall**. Your profile, resumes, drafts and settings are kept unless you tick **Also delete my InboxPilot data**.

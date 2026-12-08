@@ -21,10 +21,10 @@ Scheduled scans run while InboxPilot is open. With **Start with Windows** on, it
 Windows may show "Windows protected your PC" because the installer has no code-signing certificate yet. Choose **More info**, then **Run anyway**, only if you downloaded the file from this page. You can compare it with the `.sha256` checksum published with each release:
 
 ```powershell
-Get-FileHash .\InboxPilot-0.3.5-windows-x64-setup.exe -Algorithm SHA256
+Get-FileHash .\InboxPilot-0.4.0-windows-x64-setup.exe -Algorithm SHA256
 ```
 
-Each file also has a `.sig` file: InboxPilot's release signature (Ed25519). The app checks it before it installs an update.
+Each file also has a `.sig` file: InboxPilot's release signature (Ed25519). The app checks it before it installs an update. From 0.4, the files are built by GitHub Actions from the public source: with the [GitHub CLI](https://cli.github.com), `gh attestation verify <file> -R udityamerit/inboxpilot` shows which commit and workflow built a file.
 
 To remove InboxPilot, open **Settings > Apps > Installed apps > InboxPilot > Uninstall**. Your profile, resumes, drafts and settings are kept unless you tick **Also delete my InboxPilot data**.
 
@@ -57,9 +57,19 @@ Set up your Google app in **Testing** before? Do steps 4 and 5, then connect eac
 
 A school or work account can be blocked by its organization. If Google says your administrator blocked access, only that administrator can allow your app.
 
+**Or: connect one account with its own Personal-mode app**
+
+Google's Personal mode makes a Google app that only the account that created it can sign in to. It needs no publishing and shows no unverified-app screen, and accounts stay connected. Each account needs its own Personal-mode app.
+
+1. Sign in to the Google Cloud console with the account you want to connect and open [Personal mode](https://console.cloud.google.com/auth/overview/personal).
+2. Choose **Desktop app**, leave **Use this client for an AI-powered agent** ticked, tick the Terms of Service box and choose **Continue**. Copy the client ID and secret straight away: Google shows the secret only now.
+3. With the project Google created selected (`personal-mode-app` unless you chose another), enable the [Gmail API](https://console.cloud.google.com/apis/library/gmail.googleapis.com). For calendar events, also enable the [Google Calendar API](https://console.cloud.google.com/apis/library/calendar-json.googleapis.com).
+4. In InboxPilot, open **Accounts & schedules** and, under **Connect Gmail**, open **Or connect one account with its own Personal-mode app**. Paste both, choose **Connect with this app** and sign in with the same account. The **Allow creating Calendar events** and **Allow sending approved applications** ticks apply.
+
 ## Privacy
 
-- Mail, resumes, profile and settings are stored encrypted on your computer only.
+- Mail, resumes, profile and settings are stored encrypted on your computer only, in `%LOCALAPPDATA%\InboxPilot Data`. **Model & setup > Data protection** can add a passphrase, and InboxPilot then locks itself after the time you choose.
+- Attachments are read in a sandbox that cannot read your other files, start programs or reach the network.
 - With a local Ollama model, your mail never leaves the computer. If you choose a free cloud model, that provider receives the text being analysed.
 - Nothing is sent from your Gmail account unless you approve it, or you set up approved automatic-sending rules yourself.
 - InboxPilot connects only to the services it needs: Google (sign-in, Gmail, Calendar), GitHub for updates, OpenRouter, Groq and Google Gemini (contacted only with a key you added), and Ollama on your computer. Anything else is blocked. **Model & setup > Network activity** lists each connection, without its contents.
@@ -75,6 +85,8 @@ To report a security problem, see the [security policy](https://github.com/udity
 InboxPilot checks this page shortly after it starts and twice a day; **Check for updates** in the sidebar checks now. When a new version is out, a banner appears in the app.
 
 Choose **Update now**: InboxPilot downloads the new setup file, checks its checksum and release signature, installs it and opens again. Your profile, resumes, accounts and **Start with Windows** setting are kept. Tick **Install updates automatically** to have InboxPilot do this by itself: it downloads each update in the background, shows a two-minute notice with **Install now** and **Not now**, and waits while a scan is running. If an update cannot be installed, InboxPilot keeps the previous version, opens again and says so.
+
+Updating to 0.4 moves your data from `%APPDATA%\OllamaMail` to `%LOCALAPPDATA%\InboxPilot Data` on the first start, checks the copy and keeps the old files in its `backup` folder.
 
 Versions before 0.3.2 cannot update themselves: download the new setup file once and open it. It closes InboxPilot, replaces the installed version and keeps your data. Coming from a portable ZIP copy (such as 0.2.2)? Do the same; afterwards, start InboxPilot from the Start menu and delete the old ZIP folder. If **Start with Windows** was on, the installer moves it to the installed copy.
 

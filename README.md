@@ -18,11 +18,13 @@ Requirements: Windows 10 or 11 (64-bit) with the Microsoft Edge WebView2 Runtime
 
 Scheduled scans run while InboxPilot is open. With **Start with Windows** on, it starts with Windows as an icon in the notification area: closing the window then keeps it running there, and **Quit InboxPilot** in that icon's menu stops it.
 
-Windows may show "Windows protected your PC" because the app is not code-signed. Choose **More info**, then **Run anyway**, only if you downloaded the file from this page. You can compare it with the `.sha256` checksum published with each release:
+Windows may show "Windows protected your PC" because the installer has no code-signing certificate yet. Choose **More info**, then **Run anyway**, only if you downloaded the file from this page. You can compare it with the `.sha256` checksum published with each release:
 
 ```powershell
-Get-FileHash .\InboxPilot-0.3.1-windows-x64-setup.exe -Algorithm SHA256
+Get-FileHash .\InboxPilot-0.3.3-windows-x64-setup.exe -Algorithm SHA256
 ```
+
+Each file also has a `.sig` file: InboxPilot's release signature (Ed25519). The app checks it before it installs an update.
 
 To remove InboxPilot, open **Settings > Apps > Installed apps > InboxPilot > Uninstall**. Your profile, resumes, drafts and settings are kept unless you tick **Also delete my InboxPilot data**.
 
@@ -30,7 +32,7 @@ Prefer no installer? Each release also has a portable `InboxPilot-<version>-wind
 
 ## Connecting Gmail
 
-During the developer preview, InboxPilot signs in to Gmail through a Google app of your own. You set it up once in Google Cloud, which takes about 10 minutes. After that, connecting an account takes one click. The same steps are on the [website](https://udityamerit.github.io/inboxpilot/#connect) and in the app's **Google app setup** panel.
+InboxPilot signs in to Gmail through a Google app of your own, so your mail travels only between Google and your computer. You set it up once in Google Cloud, which takes about 10 minutes. After that, connecting an account takes one click. The same steps are on the [website](https://udityamerit.github.io/inboxpilot/#connect) and in the app's **Google app setup** panel.
 
 **Once: create your Google app**
 
@@ -60,13 +62,21 @@ A school or work account can be blocked by its organization. If Google says your
 - Mail, resumes, profile and settings are stored encrypted on your computer only.
 - With a local Ollama model, your mail never leaves the computer. If you choose a free cloud model, that provider receives the text being analysed.
 - Nothing is sent from your Gmail account unless you approve it, or you set up approved automatic-sending rules yourself.
+- InboxPilot connects only to the services it needs: Google (sign-in, Gmail, Calendar), GitHub for updates, OpenRouter, Groq and Google Gemini (contacted only with a key you added), and Ollama on your computer. Anything else is blocked. **Model & setup > Network activity** lists each connection, without its contents.
+- Only InboxPilot's own window can use its local service: the session secret is never served over the network.
+- Disconnecting an account asks Google to cancel InboxPilot's access, so its tokens stop working everywhere.
+- Tokens, keys and email addresses are masked in InboxPilot's log file.
 - The update check asks GitHub for the latest version number. No account or mail data is sent.
+
+To report a security problem, see the [security policy](https://github.com/udityamerit/inboxpilot/security/policy).
 
 ## Updates
 
-InboxPilot checks this page shortly after it starts and twice a day. When a new version is out, a **Download update** banner appears in the app. Download the new setup file and open it: it closes InboxPilot, replaces the installed version and keeps your profile, resumes, accounts and **Start with Windows** setting.
+InboxPilot checks this page shortly after it starts and twice a day; **Check for updates** in the sidebar checks now. When a new version is out, a banner appears in the app.
 
-Coming from a portable ZIP copy (such as 0.2.2)? Download the new setup file and open it; it closes the running ZIP copy too, and your data is kept. Afterwards, start InboxPilot from the Start menu and delete the old ZIP folder. If **Start with Windows** was on, the installer moves it to the installed copy.
+Choose **Update now**: InboxPilot downloads the new setup file, checks its checksum and release signature, installs it and opens again. Your profile, resumes, accounts and **Start with Windows** setting are kept. Tick **Install updates automatically** to have InboxPilot do this by itself: it downloads each update in the background, shows a two-minute notice with **Install now** and **Not now**, and waits while a scan is running. If an update cannot be installed, InboxPilot keeps the previous version, opens again and says so.
+
+Versions before 0.3.2 cannot update themselves: download the new setup file once and open it. It closes InboxPilot, replaces the installed version and keeps your data. Coming from a portable ZIP copy (such as 0.2.2)? Do the same; afterwards, start InboxPilot from the Start menu and delete the old ZIP folder. If **Start with Windows** was on, the installer moves it to the installed copy.
 
 ## Licenses
 

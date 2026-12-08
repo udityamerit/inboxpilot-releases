@@ -21,7 +21,7 @@ Scheduled scans run while InboxPilot is open. With **Start with Windows** on, it
 Windows may show "Windows protected your PC" because the installer has no code-signing certificate yet. Choose **More info**, then **Run anyway**, only if you downloaded the file from this page. You can compare it with the `.sha256` checksum published with each release:
 
 ```powershell
-Get-FileHash .\InboxPilot-0.3.4-windows-x64-setup.exe -Algorithm SHA256
+Get-FileHash .\InboxPilot-0.3.5-windows-x64-setup.exe -Algorithm SHA256
 ```
 
 Each file also has a `.sig` file: InboxPilot's release signature (Ed25519). The app checks it before it installs an update.

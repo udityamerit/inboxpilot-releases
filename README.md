@@ -1,6 +1,6 @@
 # InboxPilot for Windows
 
-InboxPilot is a local Gmail assistant for students, employees and job seekers. It reads your mail on your own computer as it arrives, brings jobs, interviews, tests, shortlists and deadlines to the top, answers questions about them and reminds you before events. It learns your profile from your own documents, checks your eligibility and fit for each job, and prepares professional application drafts that you review before anything is sent.
+InboxPilot is a local Gmail assistant for students, employees and job seekers. It reads your mail on your own computer as it arrives, brings jobs, interviews, tests, shortlists and deadlines to the top, answers questions you type or speak, and reminds you before events. It fills in your profile from your resume, checks your eligibility and fit for each job, and prepares professional application drafts that you review before anything is sent.
 
 This repository only hosts the Windows downloads. Each version is on the [Releases page](https://github.com/udityamerit/inboxpilot-releases/releases/latest).
 
@@ -8,7 +8,7 @@ This repository only hosts the Windows downloads. Each version is on the [Releas
 
 **[Download the latest InboxPilot for Windows](https://udityamerit.github.io/inboxpilot/)** from the download page, or open the [newest release](https://github.com/udityamerit/inboxpilot-releases/releases/latest) and choose `InboxPilot-<version>-windows-x64-setup.exe`.
 
-Requirements: Windows 10 or 11 (64-bit) with the Microsoft Edge WebView2 Runtime (included in Windows 11 and in up-to-date Windows 10), about 300 MB of disk space, and either [Ollama](https://ollama.com) with a local text model or a free cloud model key (OpenRouter, Groq or Google Gemini), entered in the app.
+Requirements: Windows 10 or 11 (64-bit) with the Microsoft Edge WebView2 Runtime (included in Windows 11 and in up-to-date Windows 10), about 300 MB of disk space (550 MB more if you add voice), and either [Ollama](https://ollama.com) with a local text model or a free cloud model key (OpenRouter, Groq or Google Gemini), entered in the app.
 
 ## Install
 
@@ -21,7 +21,7 @@ Scans, live or scheduled, run while InboxPilot is open. With **Start with Window
 Windows may show "Windows protected your PC" because the installer has no code-signing certificate yet. Choose **More info**, then **Run anyway**, only if you downloaded the file from this page. You can compare it with the `.sha256` checksum published with each release:
 
 ```powershell
-Get-FileHash .\InboxPilot-0.6.0-windows-x64-setup.exe -Algorithm SHA256
+Get-FileHash .\InboxPilot-0.6.1-windows-x64-setup.exe -Algorithm SHA256
 ```
 
 Each file also has a `.sig` file: InboxPilot's release signature (Ed25519). The app checks it before it installs an update. From 0.4, the files are built by GitHub Actions from the public source: with the [GitHub CLI](https://cli.github.com), `gh attestation verify <file> -R udityamerit/inboxpilot` shows which commit and workflow built a file.
@@ -72,7 +72,7 @@ Google's Personal mode makes a Google app that only the account that created it 
 - Attachments are read in a sandbox that cannot read your other files, start programs or reach the network.
 - With a local Ollama model, your mail never leaves the computer. If you choose a free cloud model, that provider receives the text being analysed.
 - Nothing is sent from your Gmail account unless you approve it, or you set up approved automatic-sending rules yourself.
-- InboxPilot connects only to the services it needs: Google (sign-in, Gmail, Calendar), GitHub for updates, OpenRouter, Groq and Google Gemini (contacted only with a key you added), and Ollama on your computer. Anything else is blocked. **Model & setup > Network activity** lists each connection, without its contents.
+- InboxPilot connects only to the services it needs: Google (sign-in, Gmail, Calendar), GitHub for updates, OpenRouter, Groq and Google Gemini (contacted only with a key you added), Hugging Face for the voice model if you download it, and Ollama on your computer. Anything else is blocked. **Model & setup > Network activity** lists each connection, without its contents.
 - Only InboxPilot's own window can use its local service: the session secret is never served over the network.
 - Disconnecting an account asks Google to cancel InboxPilot's access, so its tokens stop working everywhere.
 - Tokens, keys and email addresses are masked in InboxPilot's log file.
@@ -86,10 +86,10 @@ InboxPilot checks this page shortly after it starts and twice a day; **Check for
 
 Choose **Update now**: InboxPilot downloads the new setup file, checks its checksum and release signature, installs it and opens again. Your profile, resumes, accounts and **Start with Windows** setting are kept. Tick **Install updates automatically** to have InboxPilot do this by itself: it downloads each update in the background, shows a two-minute notice with **Install now** and **Not now**, and waits while a scan is running. If an update cannot be installed, InboxPilot keeps the previous version, opens again and says so.
 
-Updating to 0.4 moves your data from `%APPDATA%\OllamaMail` to `%LOCALAPPDATA%\InboxPilot Data` on the first start, checks the copy and keeps the old files in its `backup` folder. Updating to 0.5 sets **Accounts & schedules > When scans run** to **Live**; choose **At fixed times** there to keep your schedule. After updating to 0.6, import your `master_profile.md` or a resume under **Profile & resumes** so InboxPilot can check your eligibility and fit; automatic sending then also needs a fit of 75 or more, which you can change there.
+Updating to 0.4 moves your data from `%APPDATA%\OllamaMail` to `%LOCALAPPDATA%\InboxPilot Data` on the first start, checks the copy and keeps the old files in its `backup` folder. Updating to 0.5 sets **Accounts & schedules > When scans run** to **Live**; choose **At fixed times** there to keep your schedule. After updating to 0.6, upload your resume under **Profile & resumes** and choose **Everything is correct**, so InboxPilot can check your eligibility and fit; automatic sending then also needs a fit of 75 or more, which you can change there.
 
 Versions before 0.3.2 cannot update themselves: download the new setup file once and open it. It closes InboxPilot, replaces the installed version and keeps your data. Coming from a portable ZIP copy (such as 0.2.2)? Do the same; afterwards, start InboxPilot from the Start menu and delete the old ZIP folder. If **Start with Windows** was on, the installer moves it to the installed copy.
 
 ## Licenses
 
-The installer and each ZIP bundle the Node.js runtime and its license (`runtime/LICENSE.txt`), the Microsoft WebView2 SDK files the app window uses and their license (`runtime/webview2/LICENSE.txt`), plus the third-party document parsers in `node_modules`, each with its own license. `THIRD-PARTY-NOTICES.txt` lists them. Ollama, the WebView2 Runtime and model weights are not included.
+The installer and each ZIP bundle the Node.js runtime and its license (`runtime/LICENSE.txt`), the Microsoft WebView2 SDK files the app window uses and their license (`runtime/webview2/LICENSE.txt`), the whisper.cpp voice engine and its licenses, plus the third-party document parsers in `node_modules`, each with its own license. `THIRD-PARTY-NOTICES.txt` lists them. Ollama, the WebView2 Runtime and model weights are not included.

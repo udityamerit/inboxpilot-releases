@@ -1,6 +1,6 @@
 # InboxPilot for Windows
 
-InboxPilot is a local Gmail assistant for students, employees and job seekers. It reads your mail on your own computer as it arrives, brings jobs, interviews, tests, shortlists and deadlines to the top, answers questions you type or speak, and reminds you before events. It fills in your profile from your resume, checks your eligibility and fit for each job, and prepares professional application drafts that you review before anything is sent.
+InboxPilot is a local Gmail assistant for students, employees and job seekers. It reads your mail on your own computer as it arrives, brings jobs, interviews, tests, shortlists and deadlines to the top, answers questions you type or speak, and reminds you before events. It fills in your profile from your resume, checks your eligibility and fit for each job, and prepares professional application drafts. You review each one, or let InboxPilot send those that pass eleven checks.
 
 This repository only hosts the Windows downloads. Each version is on the [Releases page](https://github.com/udityamerit/inboxpilot-releases/releases/latest).
 
@@ -21,7 +21,7 @@ Scans, live or scheduled, run while InboxPilot is open. With **Start with Window
 Windows may show "Windows protected your PC" because the installer has no code-signing certificate yet. Choose **More info**, then **Run anyway**, only if you downloaded the file from this page. You can compare it with the `.sha256` checksum published with each release:
 
 ```powershell
-Get-FileHash .\InboxPilot-0.6.2-windows-x64-setup.exe -Algorithm SHA256
+Get-FileHash .\InboxPilot-0.7.0-windows-x64-setup.exe -Algorithm SHA256
 ```
 
 Each file also has a `.sig` file: InboxPilot's release signature (Ed25519). The app checks it before it installs an update. From 0.4, the files are built by GitHub Actions from the public source: with the [GitHub CLI](https://cli.github.com), `gh attestation verify <file> -R udityamerit/inboxpilot` shows which commit and workflow built a file.
@@ -46,7 +46,7 @@ InboxPilot signs in to Gmail through a Google app of your own, so your mail trav
 **In InboxPilot: connect an account**
 
 1. Open **Accounts & schedules**, then **Google app setup**. Paste the client ID and secret and choose **Save Google app settings**.
-2. Tick **Allow creating Calendar events** or **Allow sending approved applications** if you want them. Without them, InboxPilot only reads your mail.
+2. Tick **Allow creating Calendar events** or **Keep application drafts in this Gmail and send them** (personal Gmail only) if you want them. Without them, InboxPilot only reads your mail.
 3. Choose **Connect a Gmail account**. Google's sign-in opens in your browser.
 4. Google says it **hasn't verified this app**. Choose **Advanced**, then **Go to InboxPilot (unsafe)** (Google shows the name you gave your app): it is your own Google app. Tick every permission Google lists and choose **Continue**.
 5. Choose **Open InboxPilot** when the browser offers it. The new account appears in the app by itself.
@@ -64,14 +64,14 @@ Google's Personal mode makes a Google app that only the account that created it 
 1. Sign in to the Google Cloud console with the account you want to connect and open [Personal mode](https://console.cloud.google.com/auth/overview/personal).
 2. Choose **Desktop app**, leave **Use this client for an AI-powered agent** ticked, tick the Terms of Service box and choose **Continue**. Copy the client ID and secret straight away: Google shows the secret only now.
 3. With the project Google created selected (`personal-mode-app` unless you chose another), enable the [Gmail API](https://console.cloud.google.com/apis/library/gmail.googleapis.com). For calendar events, also enable the [Google Calendar API](https://console.cloud.google.com/apis/library/calendar-json.googleapis.com).
-4. In InboxPilot, open **Accounts & schedules** and, under **Connect Gmail**, open **Or connect one account with its own Personal-mode app**. Paste both, choose **Connect with this app** and sign in with the same account. The **Allow creating Calendar events** and **Allow sending approved applications** ticks apply.
+4. In InboxPilot, open **Accounts & schedules** and, under **Connect Gmail**, open **Or connect one account with its own Personal-mode app**. Paste both, choose **Connect with this app** and sign in with the same account. The **Allow creating Calendar events** and **Keep application drafts in this Gmail and send them** ticks apply.
 
 ## Privacy
 
 - Mail, resumes, profile and settings are stored encrypted on your computer only, in `%LOCALAPPDATA%\InboxPilot Data`. **Model & setup > Data protection** can add a passphrase, and InboxPilot then locks itself after the time you choose.
 - Attachments are read in a sandbox that cannot read your other files, start programs or reach the network.
 - With a local Ollama model, your mail never leaves the computer. If you choose a free cloud model, that provider receives the text being analysed.
-- Nothing is sent from your Gmail account unless you approve it, or you set up approved automatic-sending rules yourself.
+- Nothing is sent from your Gmail account unless you approve it or switch to **Automatic**. Automatic sends only what passes eleven checks, from your personal Gmail, with time to cancel.
 - InboxPilot connects only to the services it needs: Google (sign-in, Gmail, Calendar), GitHub for updates, OpenRouter, Groq and Google Gemini (contacted only with a key you added), Hugging Face for the voice model if you download it, and Ollama on your computer. Anything else is blocked. **Model & setup > Network activity** lists each connection, without its contents.
 - Only InboxPilot's own window can use its local service: the session secret is never served over the network.
 - Disconnecting an account asks Google to cancel InboxPilot's access, so its tokens stop working everywhere.
@@ -86,7 +86,7 @@ InboxPilot checks this page shortly after it starts and twice a day; **Check for
 
 Choose **Update now**: InboxPilot downloads the new setup file, checks its checksum and release signature, installs it and opens again. Your profile, resumes, accounts and **Start with Windows** setting are kept. Tick **Install updates automatically** to have InboxPilot do this by itself: it downloads each update in the background, shows a two-minute notice with **Install now** and **Not now**, and waits while a scan is running. If an update cannot be installed, InboxPilot keeps the previous version, opens again and says so.
 
-Updating to 0.4 moves your data from `%APPDATA%\OllamaMail` to `%LOCALAPPDATA%\InboxPilot Data` on the first start, checks the copy and keeps the old files in its `backup` folder. Updating to 0.5 sets **Accounts & schedules > When scans run** to **Live**; choose **At fixed times** there to keep your schedule. After updating to 0.6, upload your resume under **Profile & resumes** and choose **Everything is correct**, so InboxPilot can check your eligibility and fit; automatic sending then also needs a fit of 75 or more, which you can change there.
+Updating to 0.4 moves your data from `%APPDATA%\OllamaMail` to `%LOCALAPPDATA%\InboxPilot Data` on the first start, checks the copy and keeps the old files in its `backup` folder. Updating to 0.5 sets **Accounts & schedules > When scans run** to **Live**; choose **At fixed times** there to keep your schedule. After updating to 0.6, upload your resume under **Profile & resumes** and choose **Everything is correct**, so InboxPilot can check your eligibility and fit; automatic sending then also needs a fit of 75 or more, which you can change there. After updating to 0.7, connect your personal Gmail again once with **Keep application drafts in this Gmail and send them** ticked; automatic sending starts as Manual.
 
 Versions before 0.3.2 cannot update themselves: download the new setup file once and open it. It closes InboxPilot, replaces the installed version and keeps your data. Coming from a portable ZIP copy (such as 0.2.2)? Do the same; afterwards, start InboxPilot from the Start menu and delete the old ZIP folder. If **Start with Windows** was on, the installer moves it to the installed copy.
 

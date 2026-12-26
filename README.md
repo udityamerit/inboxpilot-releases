@@ -1,6 +1,6 @@
 # InboxPilot for Windows
 
-InboxPilot is a local Gmail assistant for students, employees and job seekers. It reads your mail on your own computer, brings jobs, interviews, tests, shortlists and deadlines to the top, reminds you before events, and prepares professional application drafts that you review before anything is sent.
+InboxPilot is a local Gmail assistant for students, employees and job seekers. It reads your mail on your own computer as it arrives, brings jobs, interviews, tests, shortlists and deadlines to the top, answers questions about them, reminds you before events, and prepares professional application drafts that you review before anything is sent.
 
 This repository only hosts the Windows downloads. Each version is on the [Releases page](https://github.com/udityamerit/inboxpilot-releases/releases/latest).
 
@@ -16,12 +16,12 @@ Requirements: Windows 10 or 11 (64-bit) with the Microsoft Edge WebView2 Runtime
 2. Choose **Install**. InboxPilot installs for your Windows account only, without administrator rights, into `%LOCALAPPDATA%\Programs\InboxPilot`, and adds a Start menu shortcut and, if you keep the box ticked, a desktop shortcut. Node.js is bundled; nothing else needs installing.
 3. InboxPilot opens in its own window, like any other desktop app. Follow **Model & setup**, **Profile & resumes** and **Accounts & schedules**. Opening InboxPilot again brings its window to the front.
 
-Scheduled scans run while InboxPilot is open. With **Start with Windows** on, it starts with Windows as an icon in the notification area: closing the window then keeps it running there, and **Quit InboxPilot** in that icon's menu stops it.
+Scans, live or scheduled, run while InboxPilot is open. With **Start with Windows** on, it starts with Windows as an icon in the notification area: closing the window then keeps it running there, and **Quit InboxPilot** in that icon's menu stops it.
 
 Windows may show "Windows protected your PC" because the installer has no code-signing certificate yet. Choose **More info**, then **Run anyway**, only if you downloaded the file from this page. You can compare it with the `.sha256` checksum published with each release:
 
 ```powershell
-Get-FileHash .\InboxPilot-0.4.0-windows-x64-setup.exe -Algorithm SHA256
+Get-FileHash .\InboxPilot-0.5.0-windows-x64-setup.exe -Algorithm SHA256
 ```
 
 Each file also has a `.sig` file: InboxPilot's release signature (Ed25519). The app checks it before it installs an update. From 0.4, the files are built by GitHub Actions from the public source: with the [GitHub CLI](https://cli.github.com), `gh attestation verify <file> -R udityamerit/inboxpilot` shows which commit and workflow built a file.
@@ -86,7 +86,7 @@ InboxPilot checks this page shortly after it starts and twice a day; **Check for
 
 Choose **Update now**: InboxPilot downloads the new setup file, checks its checksum and release signature, installs it and opens again. Your profile, resumes, accounts and **Start with Windows** setting are kept. Tick **Install updates automatically** to have InboxPilot do this by itself: it downloads each update in the background, shows a two-minute notice with **Install now** and **Not now**, and waits while a scan is running. If an update cannot be installed, InboxPilot keeps the previous version, opens again and says so.
 
-Updating to 0.4 moves your data from `%APPDATA%\OllamaMail` to `%LOCALAPPDATA%\InboxPilot Data` on the first start, checks the copy and keeps the old files in its `backup` folder.
+Updating to 0.4 moves your data from `%APPDATA%\OllamaMail` to `%LOCALAPPDATA%\InboxPilot Data` on the first start, checks the copy and keeps the old files in its `backup` folder. Updating to 0.5 sets **Accounts & schedules > When scans run** to **Live**; choose **At fixed times** there to keep your schedule.
 
 Versions before 0.3.2 cannot update themselves: download the new setup file once and open it. It closes InboxPilot, replaces the installed version and keeps your data. Coming from a portable ZIP copy (such as 0.2.2)? Do the same; afterwards, start InboxPilot from the Start menu and delete the old ZIP folder. If **Start with Windows** was on, the installer moves it to the installed copy.
 

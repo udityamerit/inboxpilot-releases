@@ -1,6 +1,6 @@
 # InboxPilot for Windows
 
-InboxPilot is a local Gmail assistant for students, employees and job seekers. It reads your mail on your own computer as it arrives, brings jobs, interviews, tests, shortlists and deadlines to the top, answers questions and carries out commands you type or speak, and reminds you before events. It fills in your profile from your resume, checks your eligibility and fit for each job, and prepares professional application drafts. You review each one, or let InboxPilot send those that pass eleven checks.
+InboxPilot is a local Gmail assistant for students, employees and job seekers. It reads your mail on your own computer as it arrives, brings jobs, interviews, tests, shortlists and deadlines to the top, answers questions, carries out commands and changes its settings when you type or speak, and reminds you before events. It fills in your profile from your resume, checks your eligibility and fit for each job, scores your resume the way recruiting software reads it, and prepares professional application drafts. You review each one, or let InboxPilot send those that pass eleven checks.
 
 This repository only hosts the Windows downloads. Each version is on the [Releases page](https://github.com/udityamerit/inboxpilot-releases/releases/latest).
 
@@ -14,14 +14,14 @@ Requirements: Windows 10 or 11 (64-bit) with the Microsoft Edge WebView2 Runtime
 
 1. Download the setup file and open it.
 2. Choose **Install**. InboxPilot installs for your Windows account only, without administrator rights, into `%LOCALAPPDATA%\Programs\InboxPilot`, and adds a Start menu shortcut and, if you keep the box ticked, a desktop shortcut. Node.js is bundled; nothing else needs installing.
-3. InboxPilot opens in its own window, like any other desktop app. Follow **Model & setup**, **Profile & resumes** and **Accounts & schedules**. Opening InboxPilot again brings its window to the front.
+3. InboxPilot opens in its own window, like any other desktop app. Follow **Model & setup**, **Profile & resumes** and **Accounts & schedules**. The first and the last are in the settings menu behind the gear. Opening InboxPilot again brings its window to the front.
 
 Scans, live or scheduled, run while InboxPilot is open. With **Start with Windows** on, it starts with Windows as an icon in the notification area: closing the window then keeps it running there, and **Quit InboxPilot** in that icon's menu stops it.
 
 Windows may show "Windows protected your PC" because the installer has no code-signing certificate yet. Choose **More info**, then **Run anyway**, only if you downloaded the file from this page. You can compare it with the `.sha256` checksum published with each release:
 
 ```powershell
-Get-FileHash .\InboxPilot-0.8.1-windows-x64-setup.exe -Algorithm SHA256
+Get-FileHash .\InboxPilot-0.9.0-windows-x64-setup.exe -Algorithm SHA256
 ```
 
 Each file also has a `.sig` file: InboxPilot's release signature (Ed25519). The app checks it before it installs an update. From 0.4, the files are built by GitHub Actions from the public source: with the [GitHub CLI](https://cli.github.com), `gh attestation verify <file> -R udityamerit/inboxpilot` shows which commit and workflow built a file.
@@ -76,13 +76,14 @@ Google's Personal mode makes a Google app that only the account that created it 
 - Only InboxPilot's own window can use its local service: the session secret is never served over the network.
 - Disconnecting an account asks Google to cancel InboxPilot's access, so its tokens stop working everywhere.
 - Tokens, keys and email addresses are masked in InboxPilot's log file.
+- Something does not work? Open **App health** from the settings menu, choose **Save health report** and send the ZIP to the developer yourself. It says which part failed and why. It holds no name, address, email, company, resume, letter, question, password or key.
 - The update check asks GitHub for the latest version number. No account or mail data is sent.
 
 To report a security problem, see the [security policy](https://github.com/udityamerit/inboxpilot/security/policy).
 
 ## Updates
 
-InboxPilot checks this page shortly after it starts and twice a day; **Check for updates** in the sidebar checks now. When a new version is out, a banner appears in the app.
+InboxPilot checks this page shortly after it starts and twice a day; **Check for updates** in the settings menu (the gear) checks now. When a new version is out, a banner appears in the app.
 
 Choose **Update now**: InboxPilot downloads the new setup file, checks its checksum and release signature, installs it and opens again. Your profile, resumes, accounts and **Start with Windows** setting are kept. Tick **Install updates automatically** to have InboxPilot do this by itself: it downloads each update in the background, shows a two-minute notice with **Install now** and **Not now**, and waits while a scan is running. If an update cannot be installed, InboxPilot keeps the previous version, opens again and says so.
 

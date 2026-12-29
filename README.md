@@ -21,7 +21,7 @@ Scans, live or scheduled, run while InboxPilot is open. With **Start with Window
 Windows may show "Windows protected your PC" because the installer has no code-signing certificate yet. Choose **More info**, then **Run anyway**, only if you downloaded the file from this page. You can compare it with the `.sha256` checksum published with each release:
 
 ```powershell
-Get-FileHash .\InboxPilot-0.10.3-windows-x64-setup.exe -Algorithm SHA256
+Get-FileHash .\InboxPilot-0.11.0-windows-x64-setup.exe -Algorithm SHA256
 ```
 
 Each file also has a `.sig` file: InboxPilot's release signature (Ed25519). The app checks it before it installs an update. From 0.4, the files are built by GitHub Actions from the public source: with the [GitHub CLI](https://cli.github.com), `gh attestation verify <file> -R udityamerit/inboxpilot` shows which commit and workflow built a file.
@@ -32,43 +32,19 @@ Prefer no installer? Each release also has a portable `InboxPilot-<version>-wind
 
 ## Connecting Gmail
 
-InboxPilot signs in to Gmail through a Google app of your own, so your mail travels only between Google and your computer. You set it up once in Google Cloud, which takes about 10 minutes. After that, connecting an account takes one click. The same steps are on the [website](https://udityamerit.github.io/inboxpilot/#connect) and in the app's **Google app setup** panel.
+Open **Accounts & schedules** and choose **Continue with Google**. A window shows you three steps, with nothing to copy or type:
 
-**Once: create your Google app**
+1. **Open Google's page** and sign in with the Gmail you want to connect. Everything is chosen there already: tick the box to agree, then choose **Continue**. The first time, Google also asks you to accept its terms.
+2. Choose **Download JSON** at the end of Google's page. InboxPilot finds the file in your Downloads folder by itself, or you choose it.
+3. Google's sign-in opens. Choose the same account and allow what Google lists. Your account then appears in InboxPilot.
 
-1. [Create a Google Cloud project](https://console.cloud.google.com/projectcreate), for example "InboxPilot".
-2. Enable the [Gmail API](https://console.cloud.google.com/apis/library/gmail.googleapis.com) and the [Gmail MCP API](https://console.cloud.google.com/apis/library/gmailmcp.googleapis.com). For calendar events, also enable the [Google Calendar API](https://console.cloud.google.com/apis/library/calendar-json.googleapis.com).
-3. Open [Google Auth Platform](https://console.cloud.google.com/auth/overview) and choose **Get started**. Enter an app name and your email, choose **External**, and finish.
-4. Under [Branding](https://console.cloud.google.com/auth/branding), add the links Google needs before you can publish: **Application home page** `https://udityamerit.github.io/inboxpilot/`, **Application privacy policy link** `https://udityamerit.github.io/inboxpilot/#privacy`, and under **Authorized domains** `udityamerit.github.io`. Choose **Save**.
-5. Under [Audience](https://console.cloud.google.com/auth/audience), choose **Publish app**, then **Confirm**. The status changes to **In production**: you need no test users, and accounts stay connected instead of signing out every 7 days.
-6. Under [Clients](https://console.cloud.google.com/auth/clients), choose **Create client** with the application type **Desktop app**, and tick **Use this client for an AI-powered agent**. Copy the client ID and secret straight away: Google shows the secret only when you create the client.
+Tick **Allow creating Calendar events** or **Keep application drafts in this Gmail and send them** (personal Gmail only) first if you want them. Without them, InboxPilot only reads your mail.
 
-**In InboxPilot: connect an account**
+Google makes a small app that belongs to your account, so your mail travels only between Google and your computer, with nobody in between. Do this once for each account. To use one Google app for several accounts, or to set everything up by hand, see **More ways to connect** on the [website](https://udityamerit.github.io/inboxpilot/#connect).
 
-1. Open **Accounts & schedules**, then **Google app setup**. Paste the client ID and secret and choose **Save Google app settings**.
-2. Tick **Allow creating Calendar events** or **Keep application drafts in this Gmail and send them** (personal Gmail only) if you want them. Without them, InboxPilot only reads your mail.
-3. Choose **Connect a Gmail account**. InboxPilot says what it does with your mail, and then Google's sign-in opens in your browser.
-4. Google says it **hasn't verified this app**. Choose **Advanced**, then **Go to InboxPilot (unsafe)** (Google shows the name you gave your app): it is your own Google app. Tick every permission Google lists and choose **Continue**.
-5. Choose **Open InboxPilot** when the browser offers it. The new account appears in the app by itself.
+**Connected your Gmail before version 0.10?** Google needs two more settings from 1 February 2027. Until then everything works as before. The account card under **Accounts & schedules** says whether yours is ready. If it is not, choose **Set it up in a few clicks** there, or follow the steps for your present Google app on the [website](https://udityamerit.github.io/inboxpilot/#connect). Do not choose **Disconnect account** for this: it removes what was made from that account's mail.
 
-Your Google app stays unverified, which is fine for your own use: Google shows its warning and allows up to 100 accounts in total. Your client secret and tokens stay encrypted on your computer: enter the secret only in InboxPilot, never in an email, a chat or a GitHub issue.
-
-**Set up your Google app before version 0.10?** Google needs two more settings from 1 February 2027. Until then everything works as before. Do this once, with the Google account you made your Google app with: it counts for every account connected through it. First [enable the Gmail MCP API](https://console.cloud.google.com/flows/enableapi?apiid=gmailmcp.googleapis.com) in the same project. It is only an addition: InboxPilot and your connected accounts keep working as before. Then open the client you use for InboxPilot under [Clients](https://console.cloud.google.com/auth/clients). If you can tick **Use this client for an AI-powered agent**, tick it, save, and choose **Check again** on the account in InboxPilot, under **Accounts & schedules**.
-
-You cannot tick it? Google no longer changes clients that were not marked by [12 November 2026](https://developers.google.com/workspace/release-notes). [Create a new client](https://console.cloud.google.com/auth/clients/create) in the same project: choose **Desktop app** and tick **Use this client for an AI-powered agent**. In InboxPilot (0.10.2 or newer), paste its ID and secret under **Google app setup**, save, and choose **Connect again** on each account. Nothing InboxPilot made from your mail is removed. Do not choose **Disconnect account** for this.
-
-Set up your Google app in **Testing** before? Do steps 4 and 5, then connect each account again once: Google can still end a sign-in made in Testing 7 days after it was made.
-
-A school or work account can be blocked by its organization. If Google says your administrator blocked access, only that administrator can allow your app.
-
-**Or: connect one account with its own Personal-mode app**
-
-Google's Personal mode makes a Google app that only the account that created it can sign in to. It needs no publishing and shows no unverified-app screen, and accounts stay connected. Each account needs its own Personal-mode app.
-
-1. Sign in to the Google Cloud console with the account you want to connect and open [Personal mode](https://console.cloud.google.com/auth/overview/personal).
-2. Choose **Desktop app**, leave **Use this client for an AI-powered agent** ticked, tick the Terms of Service box and choose **Continue**. Copy the client ID and secret straight away: Google shows the secret only now.
-3. With the project Google created selected (`personal-mode-app` unless you chose another), enable the [Gmail API](https://console.cloud.google.com/apis/library/gmail.googleapis.com) and the [Gmail MCP API](https://console.cloud.google.com/apis/library/gmailmcp.googleapis.com). For calendar events, also enable the [Google Calendar API](https://console.cloud.google.com/apis/library/calendar-json.googleapis.com).
-4. In InboxPilot, open **Accounts & schedules** and, under **Connect Gmail**, open **Or connect one account with its own Personal-mode app**. Paste both, choose **Connect with this app** and sign in with the same account. The **Allow creating Calendar events** and **Keep application drafts in this Gmail and send them** ticks apply.
+A school or work account can be blocked by its organization. If Google says your administrator blocked access, only that administrator can allow it. Outlook, Yahoo and other mail services cannot be connected yet.
 
 ## Privacy
 
@@ -94,7 +70,7 @@ To report a security problem, see the [security policy](https://github.com/udity
 
 InboxPilot checks this page shortly after it starts and twice a day; **Check for updates** in the settings menu (the gear) checks now. When a new version is out, a banner appears in the app.
 
-Choose **Update now**: InboxPilot downloads the new setup file, checks its checksum and release signature, installs it and opens again. Your profile, resumes, accounts and **Start with Windows** setting are kept. Tick **Install updates automatically** to have InboxPilot do this by itself: it downloads each update in the background, shows a two-minute notice with **Install now** and **Not now**, and waits while a scan is running. If an update cannot be installed, InboxPilot keeps the previous version, opens again and says so.
+Choose **Update now**: InboxPilot downloads the new setup file, checks its checksum and release signature, installs it and opens again. Your profile, resumes, accounts and **Start with Windows** setting are kept. Tick **Install updates automatically** to have InboxPilot do this by itself: it downloads each update in the background, shows a two-minute notice with **Install now** and **Not now**, and waits while a scan is running. If an update cannot be installed or does not work, InboxPilot goes back to the previous version with your data as it was, opens again and says so.
 
 Updating to 0.4 moves your data from `%APPDATA%\OllamaMail` to `%LOCALAPPDATA%\InboxPilot Data` on the first start, checks the copy and keeps the old files in its `backup` folder. Updating to 0.5 sets **Accounts & schedules > When scans run** to **Live**; choose **At fixed times** there to keep your schedule. After updating to 0.6, upload your resume under **Profile & resumes** and choose **Everything is correct**, so InboxPilot can check your eligibility and fit; automatic sending then also needs a fit of 75 or more, which you can change there. After updating to 0.7, connect your personal Gmail again once with **Keep application drafts in this Gmail and send them** ticked; automatic sending starts as Manual. Updating to 0.8 or 0.9 needs nothing from you. Updating to 0.10 needs two settings in your Google app before 1 February 2027: see [Connecting Gmail](#connecting-gmail).
 

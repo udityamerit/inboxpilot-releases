@@ -21,7 +21,7 @@ Scans, live or scheduled, run while InboxPilot is open. With **Start with Window
 Windows may show "Windows protected your PC" because the installer has no code-signing certificate yet. Choose **More info**, then **Run anyway**, only if you downloaded the file from this page. You can compare it with the `.sha256` checksum published with each release:
 
 ```powershell
-Get-FileHash .\InboxPilot-0.9.1-windows-x64-setup.exe -Algorithm SHA256
+Get-FileHash .\InboxPilot-0.10.0-windows-x64-setup.exe -Algorithm SHA256
 ```
 
 Each file also has a `.sig` file: InboxPilot's release signature (Ed25519). The app checks it before it installs an update. From 0.4, the files are built by GitHub Actions from the public source: with the [GitHub CLI](https://cli.github.com), `gh attestation verify <file> -R udityamerit/inboxpilot` shows which commit and workflow built a file.
@@ -37,21 +37,23 @@ InboxPilot signs in to Gmail through a Google app of your own, so your mail trav
 **Once: create your Google app**
 
 1. [Create a Google Cloud project](https://console.cloud.google.com/projectcreate), for example "InboxPilot".
-2. Enable the [Gmail API](https://console.cloud.google.com/apis/library/gmail.googleapis.com). For calendar events, also enable the [Google Calendar API](https://console.cloud.google.com/apis/library/calendar-json.googleapis.com).
+2. Enable the [Gmail API](https://console.cloud.google.com/apis/library/gmail.googleapis.com) and the [Gmail MCP API](https://console.cloud.google.com/apis/library/gmailmcp.googleapis.com). For calendar events, also enable the [Google Calendar API](https://console.cloud.google.com/apis/library/calendar-json.googleapis.com).
 3. Open [Google Auth Platform](https://console.cloud.google.com/auth/overview) and choose **Get started**. Enter an app name and your email, choose **External**, and finish.
 4. Under [Branding](https://console.cloud.google.com/auth/branding), add the links Google needs before you can publish: **Application home page** `https://udityamerit.github.io/inboxpilot/`, **Application privacy policy link** `https://udityamerit.github.io/inboxpilot/#privacy`, and under **Authorized domains** `udityamerit.github.io`. Choose **Save**.
 5. Under [Audience](https://console.cloud.google.com/auth/audience), choose **Publish app**, then **Confirm**. The status changes to **In production**: you need no test users, and accounts stay connected instead of signing out every 7 days.
-6. Under [Clients](https://console.cloud.google.com/auth/clients), choose **Create client** with the application type **Desktop app**. Copy the client ID and secret straight away: Google shows the secret only when you create the client.
+6. Under [Clients](https://console.cloud.google.com/auth/clients), choose **Create client** with the application type **Desktop app**, and tick **Use this client for an AI-powered agent**. Copy the client ID and secret straight away: Google shows the secret only when you create the client.
 
 **In InboxPilot: connect an account**
 
 1. Open **Accounts & schedules**, then **Google app setup**. Paste the client ID and secret and choose **Save Google app settings**.
 2. Tick **Allow creating Calendar events** or **Keep application drafts in this Gmail and send them** (personal Gmail only) if you want them. Without them, InboxPilot only reads your mail.
-3. Choose **Connect a Gmail account**. Google's sign-in opens in your browser.
+3. Choose **Connect a Gmail account**. InboxPilot says what it does with your mail, and then Google's sign-in opens in your browser.
 4. Google says it **hasn't verified this app**. Choose **Advanced**, then **Go to InboxPilot (unsafe)** (Google shows the name you gave your app): it is your own Google app. Tick every permission Google lists and choose **Continue**.
 5. Choose **Open InboxPilot** when the browser offers it. The new account appears in the app by itself.
 
 Your Google app stays unverified, which is fine for your own use: Google shows its warning and allows up to 100 accounts in total. Your client secret and tokens stay encrypted on your computer: enter the secret only in InboxPilot, never in an email, a chat or a GitHub issue.
+
+**Set up your Google app before version 0.10?** Google needs two more settings from 1 February 2027. Until then everything works as before. Enable the [Gmail MCP API](https://console.cloud.google.com/apis/library/gmailmcp.googleapis.com) in the same project. Then, under [Clients](https://console.cloud.google.com/auth/clients), open the client you use for InboxPilot, tick **Use this client for an AI-powered agent** and save. In InboxPilot, open **Accounts & schedules** and choose **Check again** on the account.
 
 Set up your Google app in **Testing** before? Do steps 4 and 5, then connect each account again once: Google can still end a sign-in made in Testing 7 days after it was made.
 
@@ -63,7 +65,7 @@ Google's Personal mode makes a Google app that only the account that created it 
 
 1. Sign in to the Google Cloud console with the account you want to connect and open [Personal mode](https://console.cloud.google.com/auth/overview/personal).
 2. Choose **Desktop app**, leave **Use this client for an AI-powered agent** ticked, tick the Terms of Service box and choose **Continue**. Copy the client ID and secret straight away: Google shows the secret only now.
-3. With the project Google created selected (`personal-mode-app` unless you chose another), enable the [Gmail API](https://console.cloud.google.com/apis/library/gmail.googleapis.com). For calendar events, also enable the [Google Calendar API](https://console.cloud.google.com/apis/library/calendar-json.googleapis.com).
+3. With the project Google created selected (`personal-mode-app` unless you chose another), enable the [Gmail API](https://console.cloud.google.com/apis/library/gmail.googleapis.com) and the [Gmail MCP API](https://console.cloud.google.com/apis/library/gmailmcp.googleapis.com). For calendar events, also enable the [Google Calendar API](https://console.cloud.google.com/apis/library/calendar-json.googleapis.com).
 4. In InboxPilot, open **Accounts & schedules** and, under **Connect Gmail**, open **Or connect one account with its own Personal-mode app**. Paste both, choose **Connect with this app** and sign in with the same account. The **Allow creating Calendar events** and **Keep application drafts in this Gmail and send them** ticks apply.
 
 ## Privacy
@@ -74,9 +76,14 @@ Google's Personal mode makes a Google app that only the account that created it 
 - Nothing is sent from your Gmail account unless you approve it, confirm the list a command shows you, save a routine that sends, or switch to **Automatic**. Automatic sends only what passes eleven checks, from your personal Gmail, with time to cancel.
 - InboxPilot connects only to the services it needs: Google (sign-in, Gmail, Calendar), GitHub for updates, OpenRouter, Groq and Google Gemini (contacted only with a key you added), Hugging Face for the voice model if you download it, and Ollama on your computer. Anything else is blocked. **Model & setup > Network activity** lists each connection, without its contents.
 - Only InboxPilot's own window can use its local service: the session secret is never served over the network.
-- Disconnecting an account asks Google to cancel InboxPilot's access, so its tokens stop working everywhere.
+- From 1 February 2027, what InboxPilot makes from your mail (summaries, applications, answers, your learned writing style) is removed after 30 days, as Google's rules ask. You can choose fewer days. Your mail stays in Gmail. Your profile, resumes and settings stay until you delete them.
+- Disconnecting an account asks Google to cancel InboxPilot's access, so its tokens stop working everywhere, and removes everything made from that account's mail.
+- **Model & setup > Data protection > Delete my data** ends InboxPilot's access to every Gmail account, destroys the key that opens your data and deletes the data. Nobody can bring it back.
+- When Google asks for your OK before an email goes out, InboxPilot shows Google's question and never answers it for you.
+- From 1 February 2027 InboxPilot reaches Gmail only through Google's service for AI tools. It does not hand over attached files, so InboxPilot names them and you open them in Gmail.
+- The use of information received from Google Workspace scopes will adhere to the [Google User Data Policy](https://developers.google.com/workspace/workspace-api-user-data-developer-policy), including the Limited Use requirements.
 - Tokens, keys and email addresses are masked in InboxPilot's log file.
-- Something does not work? Open **App health** from the settings menu, choose **Save health report** and send the ZIP from your Downloads folder to the developer yourself. Nothing is sent by InboxPilot. It says which part failed and why. It holds no name, address, email, company, resume, letter, question, password or key.
+- Something does not work? Open **App health** from the settings menu, choose **Save health report** and send the ZIP to the developer yourself. It says which part failed and why. It holds no name, address, email, company, resume, letter, question, password or key.
 - The update check asks GitHub for the latest version number. No account or mail data is sent.
 
 To report a security problem, see the [security policy](https://github.com/udityamerit/inboxpilot/security/policy).
@@ -87,9 +94,7 @@ InboxPilot checks this page shortly after it starts and twice a day; **Check for
 
 Choose **Update now**: InboxPilot downloads the new setup file, checks its checksum and release signature, installs it and opens again. Your profile, resumes, accounts and **Start with Windows** setting are kept. Tick **Install updates automatically** to have InboxPilot do this by itself: it downloads each update in the background, shows a two-minute notice with **Install now** and **Not now**, and waits while a scan is running. If an update cannot be installed, InboxPilot keeps the previous version, opens again and says so.
 
-Updating to 0.4 moves your data from `%APPDATA%\OllamaMail` to `%LOCALAPPDATA%\InboxPilot Data` on the first start, checks the copy and keeps the old files in its `backup` folder. Updating to 0.5 sets **Accounts & schedules > When scans run** to **Live**; choose **At fixed times** there to keep your schedule. After updating to 0.6, upload your resume under **Profile & resumes** and choose **Everything is correct**, so InboxPilot can check your eligibility and fit; automatic sending then also needs a fit of 75 or more, which you can change there. After updating to 0.7, connect your personal Gmail again once with **Keep application drafts in this Gmail and send them** ticked; automatic sending starts as Manual. Updating to 0.8 or 0.9 needs nothing from you.
-
-An update never removes your information. From 0.9.1 on, the first start of a new version also makes a checked copy of your data in the `backup` folder of `%LOCALAPPDATA%\InboxPilot Data` before it opens it. The last two copies are kept for 30 days.
+Updating to 0.4 moves your data from `%APPDATA%\OllamaMail` to `%LOCALAPPDATA%\InboxPilot Data` on the first start, checks the copy and keeps the old files in its `backup` folder. Updating to 0.5 sets **Accounts & schedules > When scans run** to **Live**; choose **At fixed times** there to keep your schedule. After updating to 0.6, upload your resume under **Profile & resumes** and choose **Everything is correct**, so InboxPilot can check your eligibility and fit; automatic sending then also needs a fit of 75 or more, which you can change there. After updating to 0.7, connect your personal Gmail again once with **Keep application drafts in this Gmail and send them** ticked; automatic sending starts as Manual. Updating to 0.8 needs nothing from you. Updating to 0.10 removes nothing; before 1 February 2027, do the two steps in Google Cloud under [Connecting Gmail](#connecting-gmail).
 
 Versions before 0.3.2 cannot update themselves: download the new setup file once and open it. It closes InboxPilot, replaces the installed version and keeps your data. Coming from a portable ZIP copy (such as 0.2.2)? Do the same; afterwards, start InboxPilot from the Start menu and delete the old ZIP folder. If **Start with Windows** was on, the installer moves it to the installed copy.
 

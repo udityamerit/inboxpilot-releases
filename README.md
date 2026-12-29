@@ -53,7 +53,9 @@ InboxPilot signs in to Gmail through a Google app of your own, so your mail trav
 
 Your Google app stays unverified, which is fine for your own use: Google shows its warning and allows up to 100 accounts in total. Your client secret and tokens stay encrypted on your computer: enter the secret only in InboxPilot, never in an email, a chat or a GitHub issue.
 
-**Set up your Google app before version 0.10?** Google needs two more settings from 1 February 2027. Until then everything works as before. Enable the [Gmail MCP API](https://console.cloud.google.com/apis/library/gmailmcp.googleapis.com) in the same project. Then, under [Clients](https://console.cloud.google.com/auth/clients), open the client you use for InboxPilot, tick **Use this client for an AI-powered agent** and save. In InboxPilot, open **Accounts & schedules** and choose **Check again** on the account.
+**Set up your Google app before version 0.10?** Google needs two more settings from 1 February 2027. Until then everything works as before. First [enable the Gmail MCP API](https://console.cloud.google.com/flows/enableapi?apiid=gmailmcp.googleapis.com) in the same project. It is only an addition: InboxPilot and your connected accounts keep working as before. Then open the client you use for InboxPilot under [Clients](https://console.cloud.google.com/auth/clients). If you can tick **Use this client for an AI-powered agent**, tick it, save, and choose **Check again** on the account in InboxPilot, under **Accounts & schedules**.
+
+You cannot tick it? Google no longer changes clients that were not marked by [12 November 2026](https://developers.google.com/workspace/release-notes). Make a Personal-mode app for that account, as described below, and connect with it. Let Google create a new project for it, because a new client in the old project loses its sign-in again. What InboxPilot made from your mail stays. Do not choose **Disconnect account** for this: it removes what was made from that account's mail.
 
 Set up your Google app in **Testing** before? Do steps 4 and 5, then connect each account again once: Google can still end a sign-in made in Testing 7 days after it was made.
 

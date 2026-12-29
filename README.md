@@ -21,7 +21,7 @@ Scans, live or scheduled, run while InboxPilot is open. With **Start with Window
 Windows may show "Windows protected your PC" because the installer has no code-signing certificate yet. Choose **More info**, then **Run anyway**, only if you downloaded the file from this page. You can compare it with the `.sha256` checksum published with each release:
 
 ```powershell
-Get-FileHash .\InboxPilot-0.9.0-windows-x64-setup.exe -Algorithm SHA256
+Get-FileHash .\InboxPilot-0.9.1-windows-x64-setup.exe -Algorithm SHA256
 ```
 
 Each file also has a `.sig` file: InboxPilot's release signature (Ed25519). The app checks it before it installs an update. From 0.4, the files are built by GitHub Actions from the public source: with the [GitHub CLI](https://cli.github.com), `gh attestation verify <file> -R udityamerit/inboxpilot` shows which commit and workflow built a file.
@@ -76,7 +76,7 @@ Google's Personal mode makes a Google app that only the account that created it 
 - Only InboxPilot's own window can use its local service: the session secret is never served over the network.
 - Disconnecting an account asks Google to cancel InboxPilot's access, so its tokens stop working everywhere.
 - Tokens, keys and email addresses are masked in InboxPilot's log file.
-- Something does not work? Open **App health** from the settings menu, choose **Save health report** and send the ZIP to the developer yourself. It says which part failed and why. It holds no name, address, email, company, resume, letter, question, password or key.
+- Something does not work? Open **App health** from the settings menu, choose **Save health report** and send the ZIP from your Downloads folder to the developer yourself. Nothing is sent by InboxPilot. It says which part failed and why. It holds no name, address, email, company, resume, letter, question, password or key.
 - The update check asks GitHub for the latest version number. No account or mail data is sent.
 
 To report a security problem, see the [security policy](https://github.com/udityamerit/inboxpilot/security/policy).
@@ -87,7 +87,9 @@ InboxPilot checks this page shortly after it starts and twice a day; **Check for
 
 Choose **Update now**: InboxPilot downloads the new setup file, checks its checksum and release signature, installs it and opens again. Your profile, resumes, accounts and **Start with Windows** setting are kept. Tick **Install updates automatically** to have InboxPilot do this by itself: it downloads each update in the background, shows a two-minute notice with **Install now** and **Not now**, and waits while a scan is running. If an update cannot be installed, InboxPilot keeps the previous version, opens again and says so.
 
-Updating to 0.4 moves your data from `%APPDATA%\OllamaMail` to `%LOCALAPPDATA%\InboxPilot Data` on the first start, checks the copy and keeps the old files in its `backup` folder. Updating to 0.5 sets **Accounts & schedules > When scans run** to **Live**; choose **At fixed times** there to keep your schedule. After updating to 0.6, upload your resume under **Profile & resumes** and choose **Everything is correct**, so InboxPilot can check your eligibility and fit; automatic sending then also needs a fit of 75 or more, which you can change there. After updating to 0.7, connect your personal Gmail again once with **Keep application drafts in this Gmail and send them** ticked; automatic sending starts as Manual. Updating to 0.8 needs nothing from you.
+Updating to 0.4 moves your data from `%APPDATA%\OllamaMail` to `%LOCALAPPDATA%\InboxPilot Data` on the first start, checks the copy and keeps the old files in its `backup` folder. Updating to 0.5 sets **Accounts & schedules > When scans run** to **Live**; choose **At fixed times** there to keep your schedule. After updating to 0.6, upload your resume under **Profile & resumes** and choose **Everything is correct**, so InboxPilot can check your eligibility and fit; automatic sending then also needs a fit of 75 or more, which you can change there. After updating to 0.7, connect your personal Gmail again once with **Keep application drafts in this Gmail and send them** ticked; automatic sending starts as Manual. Updating to 0.8 or 0.9 needs nothing from you.
+
+An update never removes your information. From 0.9.1 on, the first start of a new version also makes a checked copy of your data in the `backup` folder of `%LOCALAPPDATA%\InboxPilot Data` before it opens it. The last two copies are kept for 30 days.
 
 Versions before 0.3.2 cannot update themselves: download the new setup file once and open it. It closes InboxPilot, replaces the installed version and keeps your data. Coming from a portable ZIP copy (such as 0.2.2)? Do the same; afterwards, start InboxPilot from the Start menu and delete the old ZIP folder. If **Start with Windows** was on, the installer moves it to the installed copy.
 

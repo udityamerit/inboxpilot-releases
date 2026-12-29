@@ -21,7 +21,7 @@ Scans, live or scheduled, run while InboxPilot is open. With **Start with Window
 Windows may show "Windows protected your PC" because the installer has no code-signing certificate yet. Choose **More info**, then **Run anyway**, only if you downloaded the file from this page. You can compare it with the `.sha256` checksum published with each release:
 
 ```powershell
-Get-FileHash .\InboxPilot-0.11.1-windows-x64-setup.exe -Algorithm SHA256
+Get-FileHash .\InboxPilot-0.11.2-windows-x64-setup.exe -Algorithm SHA256
 ```
 
 Each file also has a `.sig` file: InboxPilot's release signature (Ed25519). The app checks it before it installs an update. From 0.4, the files are built by GitHub Actions from the public source: with the [GitHub CLI](https://cli.github.com), `gh attestation verify <file> -R udityamerit/inboxpilot` shows which commit and workflow built a file.
@@ -70,7 +70,7 @@ To report a security problem, see the [security policy](https://github.com/udity
 
 InboxPilot checks this page shortly after it starts and twice a day; **Check for updates** in the settings menu (the gear) checks now. When a new version is out, a banner appears in the app.
 
-Choose **Update now**: InboxPilot downloads the new setup file, checks its checksum and release signature, installs it and opens again. Your profile, resumes, accounts and **Start with Windows** setting are kept. Tick **Install updates automatically** to have InboxPilot do this by itself: it downloads each update in the background, shows a two-minute notice with **Install now** and **Not now**, and waits while a scan is running. If an update cannot be installed or does not work, InboxPilot goes back to the previous version with your data as it was, opens again and says so.
+Choose **Update now**: InboxPilot downloads the new setup file, checks its checksum and release signature, installs it and opens again. Leave InboxPilot open until then. If you close it before, it asks first and finishes the update the next time. Your profile, resumes, accounts and **Start with Windows** setting are kept. Tick **Install updates automatically** to have InboxPilot do this by itself: it downloads each update in the background, shows a two-minute notice with **Install now** and **Not now**, and waits while a scan is running. If an update cannot be installed or does not work, InboxPilot goes back to the previous version with your data as it was, opens again and says so.
 
 Updating to 0.4 moves your data from `%APPDATA%\OllamaMail` to `%LOCALAPPDATA%\InboxPilot Data` on the first start, checks the copy and keeps the old files in its `backup` folder. Updating to 0.5 sets **Accounts & schedules > When scans run** to **Live**; choose **At fixed times** there to keep your schedule. After updating to 0.6, upload your resume under **Profile & resumes** and choose **Everything is correct**, so InboxPilot can check your eligibility and fit; automatic sending then also needs a fit of 75 or more, which you can change there. After updating to 0.7, connect your personal Gmail again once with **Keep application drafts in this Gmail and send them** ticked; automatic sending starts as Manual. Updating to 0.8 or 0.9 needs nothing from you. Updating to 0.10 needs two settings in your Google app before 1 February 2027: see [Connecting Gmail](#connecting-gmail).
 
